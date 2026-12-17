@@ -1,13 +1,17 @@
-import os
+from pathlib import Path
 
-ENTRY = "I don't die at 9:04 p.m. by accident; that's when your upstairs neighbor microwaves fish again, and I choose peace."
+SEGMENTS = [
+    "I don't die at 9:04 p.m. by accident;",
+    "that's when your upstairs neighbor microwaves fish again, and I choose peace.",
+]
+ENTRY = " ".join(SEGMENTS)
 
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
+def write_entry():
+    destination = Path("/output") / "entry.txt"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(ENTRY + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()
