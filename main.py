@@ -1,10 +1,10 @@
 from pathlib import Path
 
-SEGMENTS = [
+PARTS = [
     "I don't die at 9:04 p.m. by accident;",
     "that's when your upstairs neighbor microwaves fish again, and I choose peace.",
 ]
-ENTRY = " ".join(SEGMENTS)
+ENTRY = " ".join(PARTS)
 
 
 def write_entry():
